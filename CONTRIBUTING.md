@@ -146,6 +146,10 @@ In the VM: `dev/vm.sh run bash -c 'cargo build && PODBAG=$CARGO_TARGET_DIR/debug
 - Write short English bullets under `## Summary` and `## Verification`.
 - Follow the [verification screenshot requirements](#verification-screenshots).
 - The **PR contribution bot** updates one comment on ready pull requests targeting `main`. It lists any items to fix without failing CI. Maintainers can rerun just the bot from Actions with the PR number.
+- First-time contributors can have one open pull request at a time, drafts included.
+  Until one of your pull requests is merged, the bot closes any newer one and names the open one.
+  You can open it again after that pull request is merged or closed.
+  Authors who opened a pull request before 04:40 UTC on December 17, 2026 have no such limit.
 - One change per pull request, with tests for new behavior.
 - Handle every error explicitly, including in tests. Use `?` to propagate errors or
   `match` to handle them locally. Never silently discard an error.
