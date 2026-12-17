@@ -89,6 +89,20 @@ fn help_lists_both_compose_providers() -> std::io::Result<()> {
 }
 
 #[test]
+fn inspect_help_says_it_takes_a_container_or_an_image() -> std::io::Result<()> {
+    let out = Command::new(BIN).args(["inspect", "--help"]).output()?;
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let help = String::from_utf8_lossy(&out.stdout);
+    assert!(help.contains("<CONTAINER|IMAGE>"), "{help}");
+    assert!(help.contains("container's or image's details"), "{help}");
+    Ok(())
+}
+
+#[test]
 fn info_help_lists_the_json_option() {
     let out = Command::new(BIN).args(["info", "--help"]).output().unwrap();
     assert!(
